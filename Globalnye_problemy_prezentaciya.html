@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Глобальные проблемы человечества</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#1a1240}
+html{font-size:clamp(11px,min(1.5vw,2.5vh),22px)}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--ink);font-family:Rubik,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;font-weight:500}
+.s{position:absolute;inset:0;padding:3.5vh 5vw 17vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:2vh;background:var(--bg) radial-gradient(rgba(26,18,64,.13) 2px,transparent 2.5px) 0 0/30px 30px;opacity:0;visibility:hidden;transform:translateX(9%) rotate(2deg);transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s,visibility 0s .6s}
+.s.on{opacity:1;visibility:visible;transform:none;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.s.past{transform:translateX(-9%) rotate(-2deg)}
+h1{font-size:clamp(24px,3.3rem,64px);font-weight:900;line-height:1.05;display:flex;gap:1.2rem;align-items:center}
+.n{flex:none;width:1.25em;height:1.25em;border-radius:50%;background:var(--ac);border:4px solid var(--ink);display:grid;place-items:center;font-size:.62em;box-shadow:4px 4px 0 var(--ink)}
+.c{display:flex;gap:3vw;align-items:center;justify-content:center;min-height:0;padding:0 10px 10px 0}
+.col{flex:1;display:flex;flex-direction:column;gap:2vh;min-width:0}
+.row{display:flex;gap:1rem;flex-wrap:wrap}
+.src{font-size:.8rem;opacity:.75;font-weight:700}
+.k{background:#fff;border:4px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:1.1rem 1.3rem}
+.big{font-size:2rem;font-weight:900;line-height:1.1;background:var(--ac)}
+p,li{line-height:1.35;font-size:1.15rem}
+.b{font:inherit;font-weight:900;font-size:1.1rem;background:var(--ac);color:var(--ink);border:4px solid var(--ink);border-radius:999px;padding:.5em 1.1em;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.b:hover{transform:translateY(-3px) rotate(-1deg)}.b:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.b.on{background:var(--ink);color:#fff}
+.b:focus-visible,.card:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.ink{color:#fff;background:var(--ink)}
+/* bar */
+.bar{position:fixed;left:0;right:0;bottom:0;height:15vh;display:flex;align-items:center;justify-content:space-between;padding:0 3vw;z-index:10;pointer-events:none}
+.bar>*{pointer-events:auto}
+.nav{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.nav .b{padding:.3em .8em;background:#fff}
+.dots{display:flex;gap:.4rem}.dots button{width:1rem;height:1rem;border-radius:50%;border:3px solid var(--ink);background:#fff;cursor:pointer;transition:.25s}
+.dots button.on{width:2.2rem;border-radius:99px;background:#ffd23f}
+.who{display:flex;align-items:flex-end;gap:.5rem}
+.bub{background:#fff;border:4px solid var(--ink);border-radius:20px;padding:.6rem .9rem;max-width:26vw;font-weight:700;font-size:1rem;line-height:1.25;box-shadow:4px 4px 0 var(--ink);position:relative;margin-bottom:2.5rem;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.bub:after{content:"";position:absolute;right:-12px;bottom:14px;width:18px;height:18px;background:#fff;border:solid var(--ink);border-width:4px 4px 0 0;transform:rotate(45deg)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}}
+#m{width:8rem;height:8rem;animation:bob 2.4s ease-in-out infinite;cursor:pointer}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+/* slide 1 */
+.world{flex:1.15;display:grid;grid-template-columns:repeat(16,1fr);gap:.35rem;padding:1.2rem;background:#fff}
+.world i{aspect-ratio:1;border-radius:50%;background:#cfe0f5;transition:background .5s}
+/* slide 2 */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;flex:1}
+.card{cursor:pointer;text-align:left;font:inherit;transition:transform .2s,background .3s}
+.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+.card h3{font-size:1.45rem;font-weight:900;display:flex;gap:.6rem;align-items:center}
+.card h3 span{font-size:2rem}
+.card p{max-height:0;overflow:hidden;opacity:0;transition:.4s}
+.card.open{background:var(--ac)}.card.open p{max-height:9rem;opacity:1;margin-top:.6rem}
+.chip{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:.3em .9em;font-weight:900;font-size:1rem}
+/* slide 3 */
+.d3{display:grid;grid-template-columns:repeat(14,1fr);gap:.4rem;flex:1.25;background:#fff}
+.d3 i{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);transform:scale(0);transition:transform .4s cubic-bezier(.3,1.8,.5,1),opacity .3s}
+.s.on .d3 i{transform:scale(1);transition-delay:calc(var(--i)*9ms)}
+.d3.f i:not(.hl){opacity:.15}
+.G{background:#3ddc97}.Y{background:#ffd23f}.R{background:#ff5d73}
+.lg{display:flex;align-items:center;gap:.8rem;text-align:left;width:100%}.lg b{font-size:1.9rem}
+/* tabs */
+.tabs{flex:1.2;display:flex;flex-direction:column;gap:1.2rem}
+.tp{display:none;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}.tp.on{display:block}
+.tp h3{font-size:1.5rem;font-weight:900;margin-bottom:.5rem}
+.tp p+p{margin-top:.6rem}
+/* slide 4 */
+.thw{display:flex;gap:1rem;align-items:center;height:100%;max-height:52vh}
+.th{position:relative;width:4.6rem;height:100%;border:4px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.fill{position:absolute;inset:auto 0 0;height:0;background:linear-gradient(#ff3b3b,#ffd23f);transition:height 1.8s cubic-bezier(.3,1.3,.5,1) .4s}
+.s.on .fill{height:84%}
+.mk{position:absolute;inset:auto 0 70%;border-top:4px dashed var(--ink)}
+/* slide 5 */
+.doc{position:relative;flex:1;overflow:hidden}
+.doc h3{font-size:1.5rem;font-weight:900;margin-bottom:.8rem}
+.ln{height:.7rem;border-radius:9px;background:#dfe5f2;margin:.5rem 0}
+.sig{border-bottom:4px dashed var(--ink);height:3rem;margin:1.2rem 0 1rem;font-weight:900;color:#8a8aa8;display:flex;align-items:flex-end}
+.stamp{position:absolute;right:6%;top:36%;border:6px solid #ff3b52;color:#ff3b52;border-radius:14px;font-weight:900;font-size:2rem;padding:.2em .5em;transform:rotate(-12deg) scale(0);transition:transform .45s cubic-bezier(.3,2,.5,1);background:#fff}
+.doc.st .stamp{transform:rotate(-12deg) scale(1)}.doc.st{animation:shk .4s}
+@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.tl{display:flex;flex-direction:column;gap:.9rem}
+.tl div{display:flex;gap:.9rem;align-items:center}.tl b{flex:none;width:7.2rem;background:var(--ac);border:3px solid var(--ink);border-radius:12px;padding:.25rem;text-align:center;font-size:1rem}
+.tl p{font-size:1.05rem}
+/* slide 6 */
+.cal{width:15rem;text-align:center;padding:0;overflow:hidden;flex:none;transform:rotate(-3deg)}
+.cal>div{background:#ff3b52;color:#fff;font-weight:900;padding:.5rem;font-size:1.2rem;border-bottom:4px solid var(--ink)}
+.cal strong{display:block;font-size:7rem;line-height:1.1;font-weight:900}
+.cal span{display:block;padding:0 .5rem 1rem;font-weight:900;font-size:1.2rem}
+.zero{margin-top:1.3rem;font-weight:900;font-size:1.05rem;transform:rotate(3deg);background:var(--ink);color:#fff;border-radius:16px;padding:.7rem;text-align:center;width:15rem}
+.zero b{font-size:2.6rem;color:#ffd23f;display:block}
+/* slide 7 */
+.ppl{display:grid;grid-template-columns:repeat(10,1fr);gap:.45rem;flex:1;background:#fff}
+.ppl i{aspect-ratio:1;border-radius:50%;background:#c6b8ff;border:3px solid var(--ink)}
+.ppl i.x{background:#ff5d73;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.35)}}
+.sb{display:flex;height:3.6rem;border:4px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+.sb div{display:grid;place-items:center;font-weight:900;font-size:1rem;width:0;transition:width 1.4s cubic-bezier(.3,1.1,.5,1) .3s;white-space:nowrap;overflow:hidden}
+.s.on .sb div:nth-child(1){width:35%}.s.on .sb div:nth-child(2){width:59%}.s.on .sb div:nth-child(3){width:6%}
+.ring{width:7rem;height:7rem;flex:none;border-radius:50%;border:4px solid var(--ink);background:conic-gradient(#ff5d73 0 65%,#fff 0);display:grid;place-items:center}
+.ring b{background:#fff;border-radius:50%;width:70%;height:70%;display:grid;place-items:center;font-size:1.7rem;font-weight:900;border:4px solid var(--ink)}
+.bn{font-size:3.6rem;font-weight:900;line-height:1}
+/* slide 8,9 */
+.st{display:flex;flex-direction:column;gap:1.2rem;flex:.7;text-align:center}
+.st b{font-size:3.8rem;line-height:1;display:block;font-weight:900}
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;flex:1;align-self:stretch;align-content:center}
+.g9 .k{text-align:center}.g9 b{font-size:2.9rem;font-weight:900;line-height:1.05;display:block}
+.g9 p{font-size:1.05rem}
+.bar2{height:1rem;border-radius:9px;border:3px solid var(--ink);background:#fff;margin-top:.5rem;overflow:hidden}
+.bar2 i{display:block;height:100%;width:40%;background:#3b82f6;transition:width 1.6s .5s}.s.on .bar2 i{width:74%}
+/* slide 10 */
+.gm{flex:1.1;display:flex;gap:1.2rem;align-items:stretch}
+.tank{width:4.6rem;flex:none;border:4px solid var(--ink);border-radius:18px;background:#fff;position:relative;overflow:hidden}
+.tank i{position:absolute;inset:auto 0 0;background:#3ddc97;height:50%;transition:height .6s cubic-bezier(.3,1.5,.5,1)}
+.cs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6rem;margin:.8rem 0}
+.cs .b{font-size:.95rem;padding:.5em .4em;background:#fff}.cs .b.pay{background:#3ddc97}
+.mini{display:flex;flex-direction:column;gap:1rem;flex:.9}.mini .k{cursor:pointer}.mini h3{font-size:1.25rem;font-weight:900}
+.mini p{font-size:1rem}
+/* slide 11 */
+.ck{display:flex;align-items:center;gap:1rem;width:100%;text-align:left;font:inherit;font-weight:900;font-size:1.35rem;cursor:pointer;background:#fff;transition:.3s}
+.ck i{flex:none;width:2.4rem;height:2.4rem;border:4px solid var(--ink);border-radius:10px;display:grid;place-items:center;background:#fff;font-style:normal;transition:.3s}
+.ck.on{background:var(--ac)}.ck.on i{background:var(--ink);color:#ffd23f}
+.fin{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:1rem;transform:scale(.9);opacity:.35;transition:.6s cubic-bezier(.3,1.6,.5,1)}
+.fin.on{transform:none;opacity:1;background:#ffd23f}.fin b{font-size:2.3rem;line-height:1.1;font-weight:900}
+.cf{position:fixed;top:-5vh;font-size:2rem;z-index:30;pointer-events:none;animation:fall 3s linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media(max-width:820px),(orientation:portrait){
+html{font-size:clamp(12px,3.3vw,19px)}
+.s{padding:2.5vh 4.5vw 19vh;gap:1.4vh}
+h1{font-size:1.7rem;gap:.8rem}
+.c{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1rem;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.c>*,.col>*,.tabs>*{flex:none!important}
+.c>*{width:100%}
+.col,.tabs{gap:1rem}
+.k{padding:.9rem 1rem;box-shadow:5px 5px 0 var(--ink)}
+.big{font-size:1.5rem}
+.bar{flex-direction:column-reverse;align-items:stretch;height:auto;padding:0 3vw 1.2vh;gap:.4rem}
+.nav{justify-content:center;flex-wrap:nowrap;gap:.35rem}
+.nav .b{padding:.2em .6em;font-size:.95rem;box-shadow:3px 3px 0 var(--ink)}
+.dots{gap:.28rem}.dots button{width:.7rem;height:.7rem;border-width:2px}.dots button.on{width:1.5rem}
+.who{justify-content:flex-end;align-items:center}
+.bub{max-width:74vw;margin:0;font-size:.9rem;padding:.45rem .7rem}
+.bub:after{bottom:50%;margin-bottom:-9px}
+#m{width:4rem;height:4rem}
+.thw{height:auto;max-height:none;justify-content:center}.th{height:14rem;width:3.6rem}
+.thw .big{transform:none!important}
+.cal{transform:none}.zero{transform:none;width:15rem}
+.g2,.g9{grid-template-columns:1fr 1fr}
+.g9 b{font-size:1.9rem}.g9 p{font-size:.95rem}
+.d3{gap:.25rem}
+.lg{padding:.5rem .8rem}.lg b{font-size:1.4rem}
+.st{flex-direction:row}.st>*{flex:1!important}.st b{font-size:2.4rem}
+.tank{width:3rem}
+.bn{font-size:2.8rem}
+.stamp{font-size:1.4rem}
+.tl b{width:6rem}
+.fin b{font-size:1.7rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style></head><body>
+
+<section class="s" style="--bg:#7cdcff;--ac:#ffd23f" data-m="h" data-say="Привет, я Земля! Нажми на беду и смотри, как она добирается до всех.">
+<h1><span class="n">1</span>Одна планета, общие проблемы</h1>
+<div class="c"><div class="col"><div class="k big">Пожар, вирус и кризис не знают границ</div>
+<p>Лес горит на одном континенте, вирус в одном городе, кризис в одном банке. Через несколько недель это чувствуют все.</p>
+<div class="row"><button class="b" data-o="#ff7a2f">🔥 Пожар</button><button class="b" data-o="#3ddc97">🦠 Вирус</button><button class="b" data-o="#8a5cff">💸 Кризис</button></div></div>
+<div class="k world" id="w"></div></div>
+<div class="src">Современные глобальные проблемы человечества и роль международного сотрудничества</div></section>
+
+<section class="s" style="--bg:#ffd23f;--ac:#7cdcff" data-m="w" data-say="Тапни по карточкам: у каждой есть секрет!">
+<h1><span class="n">2</span>Что считать глобальной проблемой</h1>
+<div class="c"><div class="col"><div class="g2">
+<button class="k card"><h3><span>🌍</span>Касается всех</h3><p>Затрагивает человечество в целом, а не отдельный регион.</p></button>
+<button class="k card"><h3><span>🏋️</span>Одной не по силам</h3><p>Причины и последствия пересекают границы, поэтому ни одно государство не справится само.</p></button>
+<button class="k card"><h3><span>🤝</span>Нужны общие действия</h3><p>Требуются согласованные шаги многих стран.</p></button>
+<button class="k card"><h3><span>🕸️</span>Всё связано</h3><p>Война усиливает голод, климатические бедствия гонят людей из домов, неравенство мешает здравоохранению.</p></button></div>
+<div class="row"><span class="chip">🌿 природные</span><span class="chip">👥 социальные</span><span class="chip">🏛️ политические</span><span class="chip">…но на практике переплетены</span></div></div></div>
+<div class="src">Тапни карточку, чтобы раскрыть</div></section>
+
+<section class="s" style="--bg:#b69cff;--ac:#ffd23f" data-m="w" data-say="Тут я напрягаюсь… Ни одной задачи по гендерному равенству в графике.">
+<h1><span class="n">3</span>Масштаб: план до 2030 года</h1>
+<div class="c"><div class="k d3" id="d3"></div>
+<div class="col"><div class="k big" style="font-size:1.4rem">17 Целей устойчивого развития. Оценили 139 задач, по которым есть данные</div>
+<button class="b lg k" data-f="G" style="background:#3ddc97"><b>36%</b>в графике или умеренный прогресс</button>
+<button class="b lg k" data-f="Y" style="background:#ffd23f"><b>49%</b>движутся слишком медленно</button>
+<button class="b lg k" data-f="R" style="background:#ff5d73"><b>15%</b>откат назад</button>
+<div class="k ink" style="text-align:center">До 31.12.2030 осталось <b id="cd" style="color:#ffd23f;font-size:1.6rem"></b> дней</div></div></div>
+<div class="src">Источник: доклад ООН о ЦУР, июль 2026. Нажми на плашку, чтобы подсветить точки</div></section>
+
+<section class="s" style="--bg:#ff9d5c;--ac:#fff" data-m="s" data-say="Мне жарко! Превышение 1,5 °C уже неизбежно.">
+<h1><span class="n">4</span>Климат: Париж, Белен, Анталья</h1>
+<div class="c"><div class="thw"><div class="th"><div class="fill"></div><div class="mk"></div></div><div class="big k" style="font-size:1.8rem;transform:rotate(-3deg);background:#fff">1,5 °C<br><span style="font-size:1rem">уже не удержать</span></div></div>
+<div class="tabs"><div class="row"><button class="b on">2015 Париж</button><button class="b">2025 Белен</button><button class="b">2026 Анталья</button><button class="b">Что вышло</button></div>
+<div class="k tp on"><h3>Парижскому соглашению 10 лет</h3><p>Самый наглядный пример сильных и слабых сторон сотрудничества.</p></div>
+<div class="k tp"><h3>COP30: без чёткого обязательства</h3><p>Конференция в Белене обошлась без ясной формулировки по ископаемому топливу.</p></div>
+<div class="k tp"><h3>COP31: рекордный овертайм</h3><p>Ноябрь 2026. Итогового политического решения («Антальского пакта») нет: страны не сошлись по ископаемому топливу и финансам.</p></div>
+<div class="k tp"><h3>Но кое-что получилось</h3><p>Решения по справедливому переходу и финансированию адаптации. Запуск второй глобальной оценки прогресса. Цель электрификации 35% к 2035 году: её поддержали страны с около половиной мировой экономики.</p><p><b>ЮНЕП:</b> теперь задача сократить масштаб и срок превышения.</p></div></div></div>
+<div class="src">Источники: UNFCCC, Earth Negotiations Bulletin, UN News</div></section>
+
+<section class="s" style="--bg:#5ee0b0;--ac:#ffd23f" data-m="w" data-say="Подпиши! Ну давай… Не получится 😅">
+<h1><span class="n">5</span>Здоровье: соглашение без подписи</h1>
+<div class="c"><div class="k doc" id="doc"><h3>Соглашение ВОЗ о пандемиях</h3><div class="ln"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:92%"></div>
+<div class="sig">подпись страны:</div><button class="b" id="sg">✍️ Подписать</button><div class="stamp">Пока нельзя!</div></div>
+<div class="col"><div class="tl"><div><b>20 мая 2025</b><p>Принято Ассамблеей после трёх лет переговоров</p></div><div><b>Май 2026</b><p>Приложение не согласовали</p></div><div><b>Май 2027</b><p>Новый срок или специальная сессия</p></div></div>
+<div class="k big" style="font-size:1.2rem;font-weight:700">Что мешает: приложение PABS. Как страны делятся образцами вирусов и что получают взамен, например вакцины? Принять принцип легко, договориться о разделе гораздо труднее.</div></div></div>
+<div class="src">Источник: ВОЗ, ВАЗ-79 (18–23 мая 2026). Данные на весну 2026</div></section>
+
+<section class="s" style="--bg:#ff6b81;--ac:#ffd23f" data-m="s" data-say="Тут мне страшновато. Нажми на вкладки: там позиции сторон.">
+<h1><span class="n">6</span>Безопасность: конец СНВ-III</h1>
+<div class="c"><div style="display:flex;flex-direction:column;align-items:center"><div class="k cal"><div>Февраль 2026</div><strong>5</strong><span>СНВ-III истёк</span></div><div class="zero">Юридических лимитов на арсеналы США и России<b>0</b></div></div>
+<div class="tabs"><div class="row"><button class="b on">Россия</button><button class="b">США</button><button class="b">Китай</button><button class="b">Эксперты</button></div>
+<div class="k tp on"><h3>Позиция Москвы</h3><p>Министр иностранных дел заявил: Россия будет соблюдать лимиты, пока их соблюдают США.</p></div>
+<div class="k tp"><h3>Позиция Вашингтона</h3><p>Предложены многосторонние переговоры с участием Китая.</p></div>
+<div class="k tp"><h3>Позиция Пекина</h3><p>Китай, по сообщениям СМИ, отказывается участвовать.</p></div>
+<div class="k tp"><h3>Что говорят эксперты</h3><p>Немедленной гонки вооружений не ждут, но без правил риски растут. Инспекции не проводились со времён пандемии.</p></div></div></div>
+<div class="src">Источники: Arms Control Association, NPR, CFR, RUSI, AFP. Тема чувствительная: приведены позиции сторон</div></section>
+
+<section class="s" style="--bg:#ffb3d1;--ac:#7cdcff" data-m="s" data-say="Вот он, красный: каждый семидесятый житель планеты.">
+<h1><span class="n">7</span>Вынужденное переселение</h1>
+<div class="c"><div class="k ppl" id="ppl"></div>
+<div class="col"><div class="bn"><b class="cnt" data-to="118.2" data-d="1">0</b> млн</div><p>человек вынуждены были покинуть дома (конец июня 2026). Это каждый 70-й житель планеты.</p>
+<div class="sb"><div style="background:#ff5d73">41,7</div><div style="background:#7cdcff">69,4</div><div style="background:#ffd23f"></div></div>
+<p style="font-size:1rem"><b>41,7 млн</b> беженцы · <b>69,4 млн</b> переселенцы внутри своих стран</p>
+<div class="k row" style="align-items:center;flex-wrap:nowrap"><div class="ring"><b>65%</b></div><p>беженцев принимают соседние страны. Делить ответственность — не благотворительность, а условие стабильности.</p></div></div></div>
+<div class="src">Источник: UNHCR Mid-Year Trends 2026 (данные предварительные)</div></section>
+
+<section class="s" style="--bg:#9ad0ff;--ac:#ffd23f" data-m="w" data-say="ИИ растёт быстрее права. Листай вехи!">
+<h1><span class="n">8</span>Искусственный интеллект</h1>
+<div class="c"><div class="st"><div class="k"><b class="cnt" data-to="40" data-d="0">0</b>эксперта в научной группе</div><div class="k" style="background:#ffd23f"><b class="cnt" data-to="163" data-d="0">0</b>страны на диалоге в Женеве</div></div>
+<div class="tabs"><div class="row"><button class="b on">Авг 2025</button><button class="b">1 июля 2026</button><button class="b">6–7 июля</button><button class="b">Май 2027</button></div>
+<div class="k tp on"><h3>ООН создаёт два механизма</h3><p>Генассамблея консенсусом учредила независимую научную группу и Глобальный диалог по управлению ИИ.</p></div>
+<div class="k tp"><h3>Первый предварительный доклад</h3><p>Научная группа опубликовала его 1 июля 2026.</p></div>
+<div class="k tp"><h3>Женева: первый диалог</h3><p>Делегации 163 стран. Но это площадка для обсуждения, а не договор с обязательствами.</p></div>
+<div class="k tp"><h3>Нью-Йорк: следующая встреча</h3><p>Диалог продолжится в мае 2027 года.</p></div></div></div>
+<div class="src">Источник: ООН, резолюция A/RES/79/325</div></section>
+
+<section class="s" style="--bg:#b8f07a;--ac:#fff" data-m="h" data-say="Вот это уже радует! Договорённости реально меняют жизнь.">
+<h1><span class="n">9</span>Что даёт сотрудничество</h1>
+<div class="c"><div class="g9">
+<div class="k">💧<b>≈<span class="cnt" data-to="1" data-d="0">0</span> млрд</b><p>людей получили безопасную питьевую воду</p></div>
+<div class="k">🚿<b><span class="cnt" data-to="1.2" data-d="1">0</span> млрд</b><p>получили безопасную санитарию</p></div>
+<div class="k">💡<b><span class="cnt" data-to="92" data-d="0">0</span>%</b><p>населения имеют электричество</p></div>
+<div class="k">🌐<b>40 → 74%</b><p>доступ к интернету</p><div class="bar2"><i></i></div></div>
+<div class="k">🎗️<b>−<span class="cnt" data-to="30" data-d="0">0</span>%</b><p>новых случаев ВИЧ</p></div>
+<div class="k" style="background:#ffd23f">❤️<b>−<span class="cnt" data-to="35" data-d="0">0</span>%</b><p>смертей от СПИДа</p></div></div></div>
+<div class="src">Источник: доклад ООН о ЦУР 2026 (с 2015 года). ООН связывает это с инвестициями и сотрудничеством</div></section>
+
+<section class="s" style="--bg:#ffd23f;--ac:#ff9db5" data-m="n" data-say="Сыграй за страны: платить или ждать, пока заплатят другие?">
+<h1><span class="n">10</span>Почему сотрудничество буксует</h1>
+<div class="c"><div class="k gm"><div class="tank"><i id="tk"></i></div><div style="flex:1"><h3 style="font-size:1.4rem;font-weight:900">1. Проблема безбилетника</h3><p>Выгода общая, затраты у каждого свои. Нажми на страну: платит или ждёт?</p><div class="cs" id="cs"></div><p id="gt" style="font-weight:900"></p></div></div>
+<div class="mini"><div class="k"><h3>2. 💸 Деньги</h3><p>Разрыв в финансировании растёт. SDSN оценивает: к 2030 выполнят лишь 16% задач.</p></div>
+<div class="k"><h3>3. 🗳️ Консенсус</h3><p>Решение принимают все, поэтому тексты упираются в острые вопросы или вовсе не принимаются.</p></div>
+<div class="k"><h3>4. 💥 Конфликты</h3><p>Подрывают доверие. Мир остаётся условием развития.</p></div></div></div>
+<div class="src">Тезис о безбилетнике: теория коллективных действий. Методики ООН и SDSN разные, цифры не сравнивать напрямую</div></section>
+
+<section class="s" style="--bg:#5ee0b0;--ac:#ffd23f" data-m="h" data-say="Отметь все четыре пункта, и будет сюрприз!">
+<h1><span class="n">11</span>Выводы и призыв</h1>
+<div class="c"><div class="col">
+<button class="k ck"><i></i>Общие данные и наука как фундамент</button>
+<button class="k ck"><i></i>Обязательства + деньги + проверка</button>
+<button class="k ck"><i></i>Не только правительства: бизнес, наука, общество</button>
+<button class="k ck"><i></i>Договариваться до кризиса, а не после</button></div>
+<div class="k fin" id="fin"><b>Пожар, вирус и кризис не знают границ.</b><b>Значит, и решения тоже!</b><p style="font-size:1.4rem;font-weight:900">Спасибо за внимание! 🌍💚</p></div></div>
+<div class="src">Отметь пункты слева</div></section>
+
+<div class="bar"><div class="nav"><button class="b" id="pv" aria-label="Назад">◀</button><div class="dots" id="dt"></div><button class="b" id="nx" aria-label="Вперёд">▶</button><button class="b" id="fs" aria-label="Во весь экран">⛶</button></div>
+<div class="who"><div class="bub" id="bb"></div>
+<svg id="m" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#4cc9f0" stroke="#1a1240" stroke-width="5"/><path d="M20 36q10-16 26-10q6 12-8 18q-12 4-18-8zM60 64q14-8 22 4q-2 14-16 14q-10-6-6-18z" fill="#3ddc97" stroke="#1a1240" stroke-width="3"/><circle cx="37" cy="46" r="10" fill="#fff" stroke="#1a1240" stroke-width="3"/><circle cx="63" cy="46" r="10" fill="#fff" stroke="#1a1240" stroke-width="3"/><circle class="p" cx="37" cy="46" r="4.5" fill="#1a1240"/><circle class="p" cx="63" cy="46" r="4.5" fill="#1a1240"/><path id="mo" d="M38 68Q50 80 62 68" fill="none" stroke="#1a1240" stroke-width="4" stroke-linecap="round"/></svg></div></div>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const S=$$('.s'),MO={h:'M38 68Q50 80 62 68',w:'M41 68Q50 86 59 68Z',s:'M38 77Q50 64 62 77',n:'M41 72H59'};
+let cur=-1;
+// dots
+S.forEach((_,k)=>{const d=document.createElement('button');d.setAttribute('aria-label','Слайд '+(k+1));d.onclick=()=>go(k);$('#dt').append(d)});
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(n==cur)return;cur=n;
+ S.forEach((s,k)=>s.className='s'+(k==n?' on':k<n?' past':''));
+ $$('#dt button').forEach((d,k)=>d.className=k==n?'on':'');
+ const s=S[n],b=$('#bb');b.style.animation='none';b.offsetWidth;b.style.animation='';b.textContent=s.dataset.say;
+ const m=$('#mo');m.setAttribute('d',MO[s.dataset.m]);m.setAttribute('fill',s.dataset.m=='w'?'#1a1240':'none');
+ $$('.cnt',s).forEach(count)}
+function count(el){const t=+el.dataset.to,d=+el.dataset.d,t0=performance.now();
+ (function f(now){const p=Math.min(1,(now-t0)/1300),e=1-Math.pow(1-p,3);
+ el.textContent=(t*e).toLocaleString('ru',{minimumFractionDigits:d,maximumFractionDigits:d});if(p<1)requestAnimationFrame(f)})(t0)}
+$('#pv').onclick=()=>go(cur-1);$('#nx').onclick=()=>go(cur+1);
+$('#fs').onclick=()=>{try{const d=document,r=d.documentElement;if(d.fullscreenElement)d.exitFullscreen();else if(r.requestFullscreen)r.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='PageDown'||e.key==' '&&e.target==document.body)go(cur+1);
+ if(e.key=='ArrowLeft'||e.key=='PageUp')go(cur-1);if(e.key=='Home')go(0);if(e.key=='End')go(S.length-1);if(e.key=='f')$('#fs').click()});
+let x0,y0;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0,v=e.changedTouches[0].clientY-y0;if(Math.abs(d)>70&&Math.abs(d)>2*Math.abs(v)&&!(e.target.closest&&e.target.closest('.bar')))go(cur+(d<0?1:-1))});
+// eyes follow cursor
+addEventListener('pointermove',e=>{const r=$('#m').getBoundingClientRect(),a=Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2);
+ $$('.p').forEach(p=>p.style.transform=`translate(${Math.cos(a)*4}px,${Math.sin(a)*4}px)`)});
+$('#m').onclick=()=>{const m=$('#m');m.style.transform='rotate(360deg) scale(1.2)';m.style.transition='.6s';setTimeout(()=>{m.style.transform='';m.style.transition=''},600)};
+// slide 1: world
+const W=$('#w'),cols=16,rows=8;
+for(let i=0;i<cols*rows;i++)W.append(document.createElement('i'));
+$$('[data-o]').forEach(b=>b.onclick=()=>{const o=Math.floor(Math.random()*cols*rows),ox=o%cols,oy=o/cols|0;
+ $$('i',W).forEach(i=>{i.style.transition='none';i.style.background=''});W.offsetWidth;
+ $$('i',W).forEach((i,k)=>{const d=Math.hypot(k%cols-ox,(k/cols|0)-oy);i.style.transition=`background .5s ${d*70}ms`;i.style.background=b.dataset.o})});
+// slide 2: cards
+$$('.card').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+// slide 3: dots
+const D=$('#d3'),pat='G'.repeat(50)+'Y'.repeat(68)+'R'.repeat(21);
+[...pat].forEach((c,i)=>{const e=document.createElement('i');e.className=c;e.style.setProperty('--i',i);D.append(e)});
+let ff=null;$$('[data-f]').forEach(b=>b.onclick=()=>{ff=ff==b.dataset.f?null:b.dataset.f;D.classList.toggle('f',!!ff);$$('i',D).forEach(i=>i.classList.toggle('hl',i.className.startsWith(ff)))});
+$('#cd').textContent=Math.max(0,Math.ceil((new Date(2030,11,31)-new Date())/864e5)).toLocaleString('ru');
+// tabs
+$$('.tabs').forEach(t=>{const bs=$$('.b',t),ps=$$('.tp',t);bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,k)=>x.classList.toggle('on',k==i));ps.forEach((p,k)=>p.classList.toggle('on',k==i))})});
+// slide 5
+$('#sg').onclick=()=>{const d=$('#doc');d.classList.remove('st');d.offsetWidth;d.classList.add('st')};
+// slide 7
+const P=$('#ppl');for(let i=0;i<70;i++){const e=document.createElement('i');if(i==37)e.className='x';P.append(e)}
+// slide 10 game
+const cs=$('#cs'),N=6;
+for(let i=0;i<N;i++){const b=document.createElement('button');b.className='b'+(i<3?' pay':'');b.onclick=()=>{b.classList.toggle('pay');upd()};cs.append(b)}
+function upd(){const bs=$$('.b',cs),p=$$('.pay',cs).length;
+ bs.forEach((b,i)=>b.textContent=(b.classList.contains('pay')?'💰 платит':'😎 ждёт')+' '+'ABCDEF'[i]);
+ $('#tk').style.height=p/N*100+'%';
+ $('#gt').textContent=p==0?'Все ждут: бак пуст, проиграли все.':p==N?'Все платят: бак полон, выиграли все!':`Платят ${p} из ${N}. Остальные едут бесплатно, а бак полон на ${Math.round(p/N*100)}%.`}
+upd();
+// slide 11
+const ck=$$('.ck');ck.forEach(b=>b.onclick=()=>{b.classList.toggle('on');b.firstChild.textContent=b.classList.contains('on')?'✓':'';
+ const all=ck.every(x=>x.classList.contains('on'));$('#fin').classList.toggle('on',all);if(all)confetti()});
+function confetti(){for(let i=0;i<42;i++){const e=document.createElement('span');e.className='cf';e.textContent=['🎉','🌍','✨','💚','🕊️'][i%5];
+ e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*1.2+'s';document.body.append(e);setTimeout(()=>e.remove(),4500)}}
+go(0);
+</script></body></html>
